@@ -1,0 +1,19 @@
+body {
+    background-color: bisque;
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    font-family: fantasy;
+}
+
+#canvas {
+    background-color: aliceblue;
+    box-shadow: 5px 5px 30px darkslategray;
+    border-radius: 5px;
+    margin: 15em;
+    scale: 200%;
+}
+
+#pixel{
+    background-color: rgb(255, 255, 255);
+}
