@@ -17,7 +17,7 @@ canvas.addEventListener('mousedown', (event) => {
     // Calculate coordinates relative to the canvas
     let x = Math.floor((event.clientX - rect.left)/20);
     let y = Math.floor((event.clientY - rect.top)/20);
-    console.log(`x:${x} y:${y}`);
+    //console.log(`x:${x} y:${y}`);
     draw(x, y);
     lastX = x;
     lastY = y;
@@ -29,7 +29,7 @@ canvas.addEventListener('mousemove', (event) => {
         let x = Math.floor((event.clientX - rect.left)/20);
         let y = Math.floor((event.clientY - rect.top)/20);
         if (x===lastX && y === lastY) return;
-        console.log(`x:${x} y:${y}`);
+        //console.log(`x:${x} y:${y}`);
         draw(x, y);
     }
     
@@ -126,8 +126,10 @@ class Pixel{
     }
 }
 
+
 function renderColors(){
     const palette = document.getElementById("palette");
+    const clrLabel = document.getElementById("current-color");
     Object.entries(colors).forEach(([name, hex]) => {
         //console.log(name);
         let btn = document.createElement("button");
@@ -139,9 +141,9 @@ function renderColors(){
 
         // Action when clicked
         btn.addEventListener('click', () => {
-            console.log(`Selected color: ${hex}`);
+            //console.log(`Selected color: ${hex}`);
             currentColor = hex;
-            // Call your drawing function here, e.g., ctx.strokeStyle = hex;
+            clrLabel.innerHTML = name;
         });
 
         palette.appendChild(btn);
@@ -159,6 +161,22 @@ function render(){
 }
 
 function draw(x, y){
+    // logic if color is transparent
+    if (currentColor === colors.transparent){
+        // console.log("deleting?");
+        // context.clearRect(x*10, y*10, 10, 10);
+        // return;
+        pixels = pixels.filter((pixel => {
+            if (pixel.x == x && pixel.y == y) return false;
+            else return true;
+        }));
+        render();
+        return;
+    }
+    pixels = pixels.filter((pixel) => {
+        if (pixel.x === x && pixel.y === y && pixel.color === currentColor) return false;
+        else return true;
+    });
     let newPixel = new Pixel(x, y, currentColor);
     pixels.push(newPixel);
     render()
