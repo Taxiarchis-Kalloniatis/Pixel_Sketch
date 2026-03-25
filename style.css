@@ -6,6 +6,52 @@ body {
     font-family: fantasy;
 }
 
+#controls {
+    background-color: azure;
+    box-shadow: 5px 5px 30px darkslategray;
+    border-radius: 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1em;
+    width: 25em;
+}
+
+#palette-container {
+    border: solid;
+    border-color: black;
+    padding-left: 2em;
+    padding-right: 2em;
+    border-width: 1px;
+}
+
+#palette {
+    display: grid;
+    /* This creates columns that are at least 40px wide 
+       and fills the available space automatically */
+    grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+
+    gap: 10px;
+}
+
+.color-swatch {
+    width: 30px;
+    height: 30px;
+    border: 2px solid white; /* Makes the color pop */
+    border-radius: 50%;    /* Makes them circular */
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    transition: transform 0.1s;
+}
+
+.color-swatch:hover {
+    transform: scale(1.1); /* Slight grow effect on hover */
+}
+
+.color-swatch:focus {
+    outline: 2px solid #333; /* Important for accessibility */
+}
+
 #canvas {
     background-color: aliceblue;
     box-shadow: 5px 5px 30px darkslategray;
@@ -14,6 +60,7 @@ body {
     scale: 200%;
 }
 
-#pixel{
-    background-color: rgb(255, 255, 255);
+#main-container{
+    display: flex;
+    flex-direction: row;
 }

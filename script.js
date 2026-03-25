@@ -6,6 +6,7 @@ canvas.width = 320;
 canvas.height = 320;
 const context = canvas.getContext("2d");
 
+// Logic for mouse behavior
 let isDrawing = false;
 let lastX = -1;
 let lastY = -1;
@@ -37,6 +38,38 @@ window.addEventListener('mouseup', (event) => {
     isDrawing = false;
 });
 
+// Color for draw
+const colors = {
+    black: "#000000",
+    darkGray: "#333333",
+    lightGray: "#f4f4f4",
+    white: "#ffffff",
+    yellow: "#ffee00",
+    gold: "#ffdf12",
+    lightYellow: "#fff785",
+    lightOrange: "#eda33b",
+    orange: "#ff7300",
+    brown: "#704421",
+    darkRed: "#821818",
+    red: "#ff0000",
+    lightRed: "#ff5c5c",
+    darkBlue: "#34159b",
+    blue: "#0008ff",
+    lightBlue: "#a0a3ff",
+    turquoise: "#3098a3",
+    cyan: "#00e5ff",
+    darkGreen: "#26882a",
+    green: "#00ff0d",
+    lightGreen: "#88ff9c",
+    hotPink: "#ff00ee",
+    pink: "#ff4df0",
+    purple: "#c300ff",
+    darkPurple: "#7b2994",
+    sienna: "#af244e",
+    transparent: "#00000000",
+
+};
+let currentColor = colors.black;
 
 // List of pixels
 let pixels = []
@@ -80,7 +113,7 @@ function uuidv4() {
     });
 }
 
-
+// Pixel class
 class Pixel{
     constructor(x, y, color){
         this.x = x;
@@ -91,6 +124,28 @@ class Pixel{
     recolor(newColor){
         this.color = newColor;
     }
+}
+
+function renderColors(){
+    const palette = document.getElementById("palette");
+    Object.entries(colors).forEach(([name, hex]) => {
+        //console.log(name);
+        let btn = document.createElement("button");
+
+        // Styling the button
+        btn.style.backgroundColor = hex;
+        btn.className = 'color-swatch';
+        btn.title = name; // Shows the color name on hover
+
+        // Action when clicked
+        btn.addEventListener('click', () => {
+            console.log(`Selected color: ${hex}`);
+            currentColor = hex;
+            // Call your drawing function here, e.g., ctx.strokeStyle = hex;
+        });
+
+        palette.appendChild(btn);
+    });
 }
 
 function render(){
@@ -104,10 +159,9 @@ function render(){
 }
 
 function draw(x, y){
-    let newPixel = new Pixel(x, y, "FF0000");
+    let newPixel = new Pixel(x, y, currentColor);
     pixels.push(newPixel);
     render()
 }
 
-
-
+renderColors();
