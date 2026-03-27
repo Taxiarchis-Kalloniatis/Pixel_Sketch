@@ -17,12 +17,13 @@ body {
     width: 20em;
 }
 
-#palette-container {
+#sub-container {
     border: solid;
     border-color: black;
     border-width: 1px;
     padding: 1em;
     width: 90%;
+    margin-bottom: 1em;
 }
 
 #palette {
@@ -63,4 +64,10 @@ body {
 #main-container{
     display: flex;
     flex-direction: row;
+}
+
+#special-button{
+    width: 100%;
+    height: 3em;
+    background-color: springgreen;
 }

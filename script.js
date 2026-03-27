@@ -42,11 +42,13 @@ window.addEventListener('mouseup', (event) => {
 const colors = {
     black: "#000000",
     darkGray: "#333333",
+    gray: "#999999",
     lightGray: "#f4f4f4",
     white: "#ffffff",
     yellow: "#ffee00",
     gold: "#ffdf12",
     lightYellow: "#fff785",
+    beige: "#F5F5DC",
     lightOrange: "#eda33b",
     orange: "#ff7300",
     brown: "#704421",
@@ -66,7 +68,7 @@ const colors = {
     purple: "#c300ff",
     darkPurple: "#7b2994",
     sienna: "#af244e",
-    transparent: "#00000000",
+    eraser: "#00000000",
 
 };
 let currentColor = colors.black;
@@ -162,7 +164,7 @@ function render(){
 
 function draw(x, y){
     // logic if color is transparent
-    if (currentColor === colors.transparent){
+    if (currentColor === colors.eraser){
         // console.log("deleting?");
         // context.clearRect(x*10, y*10, 10, 10);
         // return;
@@ -180,6 +182,14 @@ function draw(x, y){
     let newPixel = new Pixel(x, y, currentColor);
     pixels.push(newPixel);
     render()
+}
+
+function clearCanvas(){
+    let prompt = "Are you sure you want to clear your canvas?";
+    if (confirm(prompt) == true){
+        pixels = [];
+        render();
+    }
 }
 
 renderColors();
