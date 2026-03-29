@@ -49,9 +49,12 @@ const colors = {
     gold: "#ffdf12",
     lightYellow: "#fff785",
     beige: "#F5F5DC",
+    darkBeige: "#bd9f75",
     lightOrange: "#eda33b",
     orange: "#ff7300",
+    darkBrown: "#442912",
     brown: "#704421",
+    lightBrown: "#947154",
     darkRed: "#821818",
     red: "#ff0000",
     lightRed: "#ff5c5c",
@@ -185,11 +188,25 @@ function draw(x, y){
 }
 
 function clearCanvas(){
+    if (pixels.length === 0) return; // Can't clear an empty image
     let prompt = "Are you sure you want to clear your canvas?";
     if (confirm(prompt) == true){
         pixels = [];
         render();
     }
+}
+
+function exportToPNG(){
+    if (pixels.length === 0) return; // Don't export an empty image
+    const dataURL = canvas.toDataURL("image/png");
+
+    const link = document.createElement("a");
+    link.href = dataURL;
+    link.download = "sketch.png";
+
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
 }
 
 renderColors();
