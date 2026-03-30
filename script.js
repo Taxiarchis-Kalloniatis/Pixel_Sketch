@@ -196,8 +196,9 @@ function clearCanvas(){
     }
 }
 
-function exportToPNG(){
+function exportPNG(){
     if (pixels.length === 0) return; // Don't export an empty image
+
     const dataURL = canvas.toDataURL("image/png");
 
     const link = document.createElement("a");
@@ -207,6 +208,46 @@ function exportToPNG(){
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
+}
+
+function saveJSON() {
+    if (pixels.length === 0) return; // Don't export an empty image
+
+    // Serialize pixel list as JSON
+    const data = JSON.stringify(pixels);
+
+    const blob = new Blob([data], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "save.json";
+    link.click();
+
+    URL.revokeObjectURL(url); // cleans up url because it allocated memory
+}
+
+function loadJSON(){
+    // input the JSON file
+    const input = document.createElement("input");
+    input.type = "file";
+    input.accept = ".json";
+    
+    input.addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = (event) => {
+            const raw = JSON.parse(event.target.result);
+            pixels = raw.map(p => Object.assign(new Pixel(), p));
+            render();
+        };
+        reader.readAsText(file);
+        
+    });
+
+    input.click();
 }
 
 renderColors();
